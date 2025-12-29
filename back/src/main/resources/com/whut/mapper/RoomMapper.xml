@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.whut.mapper.RoomMapper">
+    <!--动态sql-->
+<!--    id是方法的名字list，是mapper文件的list-->
+    <!--       where里面的 categoryId、state、userId是mapper/ArticleMapper.class的list的形参
+  -->
+    <select id="list" resultType="com.whut.pojo.Room">
+        select distinct r.* from room r
+        <if test="categoryIds != null and categoryIds.size() > 0">
+            inner join room_category rc on r.id = rc.room_id
+        </if>
+         <where>
+            <if test="roomname != null and roomname != ''">
+                 and r.roomname like concat('%', #{roomname}, '%')
+            </if>
+
+            <if test="username != null and username != ''">
+                and r.username like concat('%', #{username}, '%')
+            </if>
+
+            <if test="categoryIds != null and categoryIds.size() > 0">
+                and rc.category_id in
+                <foreach collection="categoryIds" item="categoryId" open="(" separator="," close=")">
+                    #{categoryId}
+                </foreach>
+            </if>
+
+        </where>
+    </select>
+</mapper>

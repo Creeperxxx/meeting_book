@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.whut.mapper.ArticleMapper">
+    <!--动态sql-->
+    <!--条件分页列表查询（所有用户可查看已发布的心得）-->
+    <select id="list" resultType="com.whut.pojo.Article">
+        select * from article
+        <where>
+            <if test="state != null and state != ''">
+                and state = #{state}
+            </if>
+            <if test="roomId != null">
+                and room_id = #{roomId}
+            </if>
+            <if test="rating != null">
+                and rating = #{rating}
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+    
+    <!--查询当前用户发布的所有心得-->
+    <select id="listMyArticles" resultType="com.whut.pojo.Article">
+        select * from article
+        <where>
+            create_user = #{userId}
+            <if test="state != null and state != ''">
+                and state = #{state}
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+</mapper>
